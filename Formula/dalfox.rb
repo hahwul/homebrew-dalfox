@@ -5,14 +5,14 @@
 class Dalfox < Formula
   desc "Is a powerful open-source xss scanner and utility focused on automatio"
   homepage "https://github.com/hahwul/dalfox"
-  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.3.0.tar.gz"
-  sha256 "9613d8266b7fa7348829590caed0af567ba7cd0137075add913d8037066dd9dd"
+  url "https://github.com/hahwul/dalfox/archive/refs/tags/v3.4.0.tar.gz"
+  sha256 "52403695812c933e4f266e18fe41a76ff587ad8d432a5d893abbd8d8242d8fcd"
   license "MIT"
 
   depends_on "rust"
 
   def install
-    system "cargo build --release"
+    system "cargo build --release --locked"
     (buildpath/"dalfox.1").write Utils.safe_popen_read("#{buildpath}/target/release/dalfox", "man")
     bin.install "target/release/dalfox"
     man1.install "dalfox.1"
